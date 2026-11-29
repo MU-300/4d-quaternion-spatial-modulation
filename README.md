@@ -88,3 +88,25 @@ Quaternion rotation ($x \mapsto u_L x u_R^{-1}$) is structurally isomorphic to R
 ## 5. Minimum Experimental Testbed
 
 This architecture requires no custom ASIC fabrication for initial validation. It can be implemented and evaluated for **BER (Bit Error Rate)** and **EVM** performance using commercially available 2-channel phase-coherent SDR platforms (e.g., USRP X310 or Xilinx Zynq RFSoC boards) paired with dual-polarized (V/H) antennas and baseband DSP.
+
+## Appendix: Physical-Layer Applications & Cross-Domain Extensions
+## 付録：物理層への応用と他領域への展開
+
+While the core architecture of this whitepaper is formulated as a pure, scale-free algebraic framework—using single-clock cyclic division ($C_n$) and quaternion orthogonal projection ($P_1 + P_2 = 1$) without relying on physical units—its underlying Hopf fibration geometry ($S^1 \hookrightarrow S^3 \to S^2$) directly maps onto several high-degree-of-freedom physical and engineering systems.
+
+本白書のコア・アーキテクチャは、物理単位に依存しない純粋でスケールフリーな代数的枠組み（単一クロックの巡回分割 $C_n$ と四元数直交射影 $P_1 + P_2 = 1$）として定式化されていますが、その基盤となるホップ束幾何学（$S^1 \hookrightarrow S^3 \to S^2$）は、以下のような多自由度システムの同期・通信領域へ直接的に写像・展開することが可能です。
+
+### 1. Cross-Domain Mapping Table / 応用領域の対応表
+
+| Application Domain / 応用分野 | Algebraic & Geometric Mapping / 代数・幾何学的マッピング | Structural Advantage over Conventional Methods / 従来方式に対する構造的優位性 |
+| :--- | :--- | :--- |
+| **Optical Mode Multiplexing**<br>光通信のモード多重化<br>*(Polarization × OAM)* | Couples optical polarization states (Poincaré sphere $S^2$) with spatial orbital angular momentum phase ($S^1$) into a unified $S^3$ Hopf texture.<br>光の偏光状態（ポアンカレ球 $S^2$）と軌道角運動量（OAM）の空間位相（$S^1$）を結合し、$S^3$ 上のホップ構造として変調する。 | **Topological Robustness:** Even under local birefringence or rotational perturbations in fiber/free space, the global linking number of Clifford parallels is preserved, suppressing crosstalk.<br>**トポロジカルな堅牢性：** ファイバーや空間伝搬中の局所的な複屈折・回転外乱を受けても、クリフォード平行線の大域的な絡み合い（リンク数）が保存され、クロストークを抑制できる。 |
+| **Multi-Agent & Distributed Synchronization**<br>分散システム・マルチエージェント同期 | Couples oscillator phases or rigid-body attitudes along $S^3$ Hopf fibers (a quaternionic extension of the Kuramoto model).<br>分散発振器ネットワークやドローン群の位相・姿勢を、$S^3$ 上のホップ・ファイバーに沿って結合する（蔵本モデルの四元数拡張）。 | **Singularity-Free Global Lock:** Eliminates gimbal lock and antipodal stagnation inherent in 3D $SO(3)$ control, achieving global synchronization via a single cyclic clock division ($C_n$).<br>**特異点のない大域同期：** 3次元 $SO(3)$ 制御特有のジンバルロックや対蹠点での停滞を排除し、単一クロック分周（ $C_n$ ）の位相伝播のみで系全体が大域的に同期する。 |
+| **Physical-Layer Security & Covert Modulation**<br>物理層セキュリティ・耐妨害変調 | Holds the base-space observable ($S^2$: apparent power/polarization) constant while encoding symbols exclusively into the fiber twist ($C_n$).<br>底空間 $S^2$ の観測量（見かけの電力・偏波方向）を一定に保ったまま、ファイバー $C_n$ のねじれ周期のみに情報を符号化する。 | **Projection-Dependent Demodulation:** Appears as an unmodulated continuous wave to conventional 2D spectrum analyzers; undecodable without the exact orthogonal projectors ($P_1, P_2$).<br>**射影構造に依存する復調：** 従来の2Dスペクトラムアナライザや単純な振幅・位相検波器には「無変調の定常波」に見え、直交射影（ $P_1, P_2$ ）を持たない受信機では復調不能となる。 |
+| **Multiplexed Radar & Attitude Sensing**<br>多重化レーダー・姿勢センシング | Transmits orthogonal, mutually linked $S^3$ fiber trajectories across polarization and phase pairs simultaneously.<br>偏波と位相のペアを $S^3$ 上の互いに絡み合う複数のファイバー軌道に割り当てて同時照射する。 | **Single-Shot State Separation:** Separates target rotational attitude ($S^2$) and phase/range shift ($C_n$) in a single observation via $P_1 / P_2$ decomposition.<br>**単一観測での状態分離：** 散乱体で反射波が回転・遅延を受けても、$P_1 / P_2$ 分解によってターゲットの回転姿勢（$S^2$）と位相・距離変化（ $C_n$ ）を1回の観測で分離できる。 |
+
+### 2. Position of This Whitepaper / 本白書の位置づけ
+
+In all the domains listed above, conventional engineering relies on continuous partial differential equations or high-dimensional matrix inversions to compensate for phase drift and channel coupling. The **Single-Clock $C_n$ + Quaternion Orthogonal Projection ($P_1 + P_2 = 1$)** architecture defined in this repository serves as a unified, hardware-friendly **discrete algebraic core** that replaces complex carrier-recovery loops with deterministic projection geometry.
+
+上記のいずれの領域においても、従来の工学アプローチでは位相ドリフトやチャネル間結合を補償するために連続的な偏微分方程式や高次元行列演算を必要としていました。本リポジトリで定義した**「単一クロック分周 $C_n$ ＋ 四元数直交射影（$P_1 + P_2 = 1$）」**は、複雑なキャリア再生ループを決定論的な射影幾何学へと置き換える、ハードウェア実装に親和性の高い**共通の離散代数エンジン**として機能します。
